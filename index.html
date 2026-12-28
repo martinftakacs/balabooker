@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BalaBooker – foglalórendszer szállásoknak és szolgáltatóknak</title>
+<meta name="description" content="Egyszerű foglalórendszer apartmanoknak, esküvői helyszíneknek, fodrászoknak, kozmetikusoknak. Google Naptárral, magas havidíj nélkül, a saját weboldaladon.">
+<meta name="claude:search" content="A BalaBooker foglalórendszer bemutató oldala: animált figura telefonnal, végigjátszható társasjáték a foglalás útjáról, csempefal a funkciókkal és kipróbálható demo.">
+<meta name="theme-color" content="#0b4f7a">
+<meta property="og:type" content="website"><meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="BalaBooker foglalórendszer"><meta property="og:description" content="Foglalórendszer olyanoknak, akik szeretik saját kezükben tartani a vállalkozásukat.">
+<meta property="og:image" content="https://martinftakacs.github.io/balabooker/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/besley-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="fej">
+  <div class="w menu">
+    <a href="./" aria-label="BalaBooker, kezdőlap"><img src="assets/logo.svg" width="1200" height="344" alt="BalaBooker"></a>
+    <nav aria-label="Menü"><a href="#ut">A foglalás útja</a><a href="#tudas">Mit tud?</a><a href="#arak">Árak</a><a href="#kontakt">Kontakt</a></nav>
+  </div>
+  <div class="w nyito">
+    <div>
+      <h1>Foglalórendszer olyanoknak, akik szeretik saját kezükben tartani a&nbsp;vállalkozásukat. Nem csak a&nbsp;Balaton körül.</h1>
+      <p class="kinek">Apartmanoknak, szálláshelyeknek, esküvői helyszíneknek, fodrászoknak, kozmetikusoknak és mindenkinek, akihez időpontra jönnek. Könnyű kezelni, és nem kell érte havonta magas díjat fizetni.</p>
+      <div class="gombok"><a class="gomb" href="#demo">Demo</a><a class="gomb ures" href="#arak">Árak</a></div>
+    </div>
+    <figure class="figura">
+      <svg id="fig" viewBox="-70 0 510 560" role="img" aria-label="Rajzolt férfi szalmakalapban: előveszi a telefonját a hátsó zsebéből, foglal, majd feltartja a hüvelykujját."></svg>
+      <button class="szunet" id="szunet" type="button">Megállítom</button>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section class="kocka" id="ut">
+  <div class="w tabla">
+    <h2>Így jut el hozzád az ügyfél</h2>
+    <svg id="tabla" role="group" aria-label="Társasjátéktábla öt állomással"></svg>
+    <div class="lepes">
+      <div aria-live="polite"><h3 id="lcim"></h3><p id="lsz"></p></div>
+      <div class="gombok"><button class="gomb ures" id="vissza" type="button">Vissza</button><button class="gomb" id="elore" type="button">Lépek egyet</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="fal" id="tudas">
+  <div class="w">
+    <h2>Amit a rendszer tud</h2>
+    <div class="csempek" id="csempek"></div>
+  </div>
+</section>
+
+<section class="arculat" id="arculat">
+  <div class="w">
+    <div>
+      <h2>Kell mellé honlap vagy arculat is?</h2>
+      <p>A foglalórendszer magában is megáll, vagy beépül a mostani oldaladba. Ha viszont nincs még honlapod, vagy ráférne a cégre egy új külső, azt is megcsináljuk: teljes weboldalt, cégarculatot, brandinget.</p>
+      <p>És ha már van szép logód, kerüljön rá valamire. Logózott promóciós tárgyakban is tudunk segíteni.</p>
+    </div>
+    <svg viewBox="0 0 600 380" role="img" aria-label="Logózott tárgyak rajza: bögre, kulcstartó, ajtóra akasztható tábla és névjegykártya" id="targyak"></svg>
+  </div>
+</section>
+
+<section class="arak" id="arak">
+  <div class="w">
+    <h2>Egyedi ár, megbeszélés és igények alapján</h2>
+    <div>
+      <p>Másra van szüksége egy ötapartmanos háznak, és másra egy fodrászszalonnak. Írd meg, mivel foglalkozol és hogyan foglalnak most nálad, abból már tudunk árat mondani.</p>
+      <a class="gomb" href="mailto:martin@teknostile.hu?subject=BalaBooker%20%C3%A1raj%C3%A1nlat">Kérek árat</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="kontakt" id="kontakt">
+  <div class="w">
+    <h2>Kontakt</h2>
+    <a class="mail" href="mailto:martin@teknostile.hu">martin@teknostile.hu</a>
+    <p class="ceg">Vállalati háttér: Szeráf Pannónia Kft.<br>Székhely: 2900 Komárom, Igmándi út 12. 1. emelet<br>Cégjegyzékszám: 11-09-026585, adószám: 25755439-2-11</p>
+  </div>
+</footer>
+
+<dialog id="demo-ablak" aria-labelledby="dcim">
+  <div class="dfej"><h2 id="dcim">Próbáld ki!</h2>
+    <div class="valto" role="group" aria-label="Vállalkozás típusa"><button type="button" data-t="apartman" aria-pressed="true">Apartman</button><button type="button" data-t="fodrasz" aria-pressed="false">Fodrász</button></div>
+    <button class="be" type="button" id="dbe">Bezárom</button></div>
+  <div class="dtest"><section class="old" id="dv"></section><section class="old" id="dt"></section></div>
+</dialog>
+<noscript><style>.szunet,.lepes{display:none}</style></noscript>
+<script src="assets/oldal.js"></script>
+<script src="assets/demo.js"></script>
+</body>
+</html>

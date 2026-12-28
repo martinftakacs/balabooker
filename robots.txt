@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://martinftakacs.github.io/balabooker/sitemap.xml
