@@ -79,7 +79,7 @@ select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 .ovl h3{margin:0 0 8px;font-size:18px}
 .loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(245,239,228,.7);z-index:30;font-size:15px;color:var(--navy)}
 .hide{display:none!important}
-.bk.uj{border:2px solid var(--gold2)!important;background:#fdf6e2!important}.ujcim{font-weight:700;margin-bottom:6px}.bk.uj .btn.mail{background:var(--gold);color:#fff}
+.bk.uj{border:2px solid var(--gold2)!important;background:#fdf6e2!important}.ujcim{font-weight:700;margin-bottom:6px}.bk.uj .acts .btn.mail{background:var(--gold);color:#fff}
 .mode{display:flex;background:#fff;border:1px solid var(--line);border-radius:5px;padding:4px;margin-bottom:14px}
 .mode button{flex:1;border:0;background:none;padding:9px;border-radius:5px;font:inherit;cursor:pointer;color:var(--navy)}
 .mode button.on{background:var(--gold);color:#fff}
@@ -470,7 +470,7 @@ function renderMail(d){
  var sig='<p style="margin:26px 0 0 0;font-family:'+SANS+';font-size:14px;line-height:22px;color:'+INK+';">'+mT('sign')+'<br><b>'+esc(sender)+'</b><br><span style="color:'+MUTED+';">Kikötő Apartmanház</span></p>';
  var foot='<tr><td style="padding:22px 32px 26px 32px;background:'+SAND+';border-top:1px solid '+LINE+';font-family:'+SANS+';font-size:12px;line-height:19px;color:'+MUTED+';"><b style="color:'+NAVY+';font-family:'+SERIF+';font-size:14px;">Kikötő Apartmanház</b><br>'+
   '<a href="'+MAIL_MAPS+'" style="color:'+MUTED+';text-decoration:underline;">'+mT('addr')+'</a><br>'+mT('rec')+': <a href="tel:'+PH_REC.replace(/\s/g,'')+'" style="color:'+GOLD+';text-decoration:none;">'+PH_REC+'</a> &nbsp;·&nbsp; '+mT('book')+': <a href="tel:'+PH_BOOK.replace(/\s/g,'')+'" style="color:'+GOLD+';text-decoration:none;">'+PH_BOOK+'</a><br>'+
-  '<a href="mailto:'+MAIL_ADDR+'" style="color:'+GOLD+';text-decoration:none;">'+MAIL_ADDR+'</a> &nbsp;·&nbsp; <a href="'+MAIL_SITE+(L==='hu'?'/':'/'+L+'/')+'" style="color:'+GOLD+';text-decoration:none;">www.nemereapartmans.com</a></td></tr>';
+  '<a href="mailto:'+MAIL_ADDR+'" style="color:'+GOLD+';text-decoration:none;">'+MAIL_ADDR+'</a> &nbsp;·&nbsp; <a href="'+MAIL_SITE+(L==='hu'?'/':'/'+L+'/')+'" style="color:'+GOLD+';text-decoration:none;">www.kikoto.pelda</a></td></tr>';
  var pre=(M.type==='confirm'?mT('c_intro'):M.type==='arrival'?mT('a_intro',vars):mT('t_text')).replace(/<[^>]+>/g,'');
  var html='<!DOCTYPE html><html lang="'+L+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(subject)+'</title></head><body style="margin:0;padding:0;background:'+SAND+';"><div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:'+SAND+';">'+esc(pre)+'</div>'+
   '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="'+SAND+'" style="background:'+SAND+';"><tr><td align="center" style="padding:20px 10px;">'+
