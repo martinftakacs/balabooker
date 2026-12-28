@@ -4,7 +4,9 @@ Statikus oldal, nincs build lépés. GitHub Pages: Settings → Pages → Deploy
 
 - `index.html` – minden szöveg, ami nem ábra
 - `assets/oldal.js` – figura, társasjáték (`lepesek`), csempék (`csempek`), logózott tárgyak
-- `assets/demo.js` – a kipróbálható demo; kitalált adatok, semmit nem küld és nem tárol
+- `assets/demo.js` – a demo: a webes foglaló és a „szerver” utánzata; kitalált adatok, semmit nem küld és nem tárol
+- `assets/demo-levelek.js` – a demo levélsablonjai
+- `demo/belso.html` – a belső foglaló demo-másolata, a főoldal ágyazza be (önállóan nem működik)
 - `assets/style.css` – színek a `:root` alatt (zöldeskék `#1c4f52` = Nemere szórólap)
 - Betű: Besley (SIL OFL), helyben tárolva. Külső kérés, süti, mérőkód nincs.
 - A tó körvonala: Natural Earth (közkincs).
