@@ -67,6 +67,19 @@ tabla(); gorget(); most = cel; allit();
 new ResizeObserver(() => { tabla(); allit(); }).observe(svg);
 addEventListener('scroll', gorget, { passive: true }); addEventListener('resize', gorget);
 
+/* ---------- Csempék: minden betöltéskor más elrendezés (tükrözve jobbra-balra, fel-le) ---------- */
+const csempek = [...$('lapok').children], tx = Math.random() < .5, ty = Math.random() < .5;
+csempek.forEach(l => {
+  const g = n => +l.style.getPropertyValue(n), t = (n, x) => l.style.setProperty(n, x);
+  if (tx) { t('--c', 14 - g('--c') - g('--w')); t('--mc', 8 - g('--mc') - g('--mw')); }
+  if (ty) { t('--r', 10 - g('--r') - g('--h')); t('--mr', 17 - g('--mr') - g('--mh')); }
+});
+const nagyit = l => csempek.forEach(x => x.classList.toggle('nagy', x === l));
+$('lapok').addEventListener('pointerover', e => { if (e.pointerType === 'mouse') nagyit(e.target.closest('li')); });
+$('lapok').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') nagyit(null); });
+let bokes = 'mouse'; document.addEventListener('pointerdown', e => { bokes = e.pointerType; });
+document.addEventListener('click', e => { if (bokes === 'mouse') return; const l = e.target.closest('#lapok li'); nagyit(l && !l.classList.contains('nagy') ? l : null); });
+
 /* ---------- 3. Képeslap: a kitöltött mondatokból levél lesz ---------- */
 const szoveg = () => {
   const e = id => $(id).value.trim(), mi = ['k1', 'k2', 'k3', 'k4'].filter(i => $(i).checked).map(i => $(i).value);
