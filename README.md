@@ -3,6 +3,7 @@
 Statikus oldal, nincs build lépés. GitHub Pages: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 
 - `index.html` – minden szöveg, ami nem ábra
+- `impresszum.html`, `aszf.html`, `adatkezeles.html` – jogi oldalak (módosításkor a „Hatályos” dátumot is írd át)
 - `assets/figura.js` – a fejléc rajzolt figurája (12 kocka/mp)
 - `assets/oldal.js` – görgetésre lépő társasjáték (`lepesek`), ráközelítő kamerával és a kontakt képeslapja (e-mailt állít össze)
 - `assets/demo.js` – a demo: a webes foglaló és a „szerver” utánzata; kitalált adatok, semmit nem küld és nem tárol
