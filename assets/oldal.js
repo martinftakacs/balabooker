@@ -45,7 +45,7 @@ function tabla() {
    0 = teljes tábla, 1–5 = ráközelítve az adott állomásra, 6 = megint a teljes tábla. */
 const hely = $('ut'), simul = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, kever = (a, b, u) => a + (b - a) * u;
 let P5 = [], meret = [], most = 0, cel = 0, kesz = -1, fut = 0, all = keves.matches ? 0 : null;
-const kamera = i => { const ar = svg.clientWidth / Math.max(1, svg.clientHeight); if (i < 1 || i > 5) { const h = Math.max(meret[1], meret[0] / ar); return [meret[0] / 2, meret[1] / 2, h]; } return [P5[i - 1][0], P5[i - 1][1] + 24, meret[2]]; };
+const kamera = i => { const ar = svg.clientWidth / Math.max(1, svg.clientHeight); if (i < 1 || i > 5) { if (!szeles && all === null) { const h = meret[0] / ar; if (h < meret[1]) return [meret[0] / 2, i < 1 ? h / 2 - 34 : meret[1] - h / 2 + 10, h]; } /* telefonon ne zsugorodjon: teljes szélesség, elöl a teteje, végén az alja */ const h = Math.max(meret[1] * (szeles && all === null ? 1.1 : 1), meret[0] / ar); return [meret[0] / 2, meret[1] / 2, h]; } return [P5[i - 1][0], P5[i - 1][1] + 24, meret[2]]; };
 function allit() {
   const u = all === null ? most : all + 1, s = Math.min(5, Math.floor(u)), e = simul((u - s - .18) / .64), a = kamera(all === null ? s : 0), b = kamera(all === null ? s + 1 : 0), ar = svg.clientWidth / Math.max(1, svg.clientHeight);
   const tav = s > 0 && s < 5, h = kever(a[2], b[2], e) * (tav ? 1 + .22 * Math.sin(Math.PI * e) : 1), W = h * ar, cx = kever(a[0], b[0], e), cy = kever(a[1], b[1], e);
