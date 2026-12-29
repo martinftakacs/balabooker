@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://martinftakacs.github.io/balabooker/assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/besley-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=14">
 </head>
 <body>
 <header class="fej">
@@ -63,58 +63,52 @@
 
 <section class="arculat" id="arculat">
   <div class="w">
-    <h2>Kell mellé honlap vagy arculat is?</h2>
     <div>
-      <p>A foglalórendszer magában is megáll, vagy beépül a mostani oldaladba. Ha viszont nincs még honlapod, vagy ráférne a cégre egy új külső, azt is megcsináljuk: teljes weboldalt, cégarculatot, brandinget.</p>
-      <p>És ha már van szép logód, kerüljön rá valamire. Logózott promóciós tárgyakban is tudunk segíteni.</p>
+      <h2>Kell mellé honlap vagy arculat is?</h2>
+      <p>A foglalórendszer magában is megáll, vagy beépül a mostani oldaladba. Ha nincs még honlapod, vagy ráférne a cégre egy új külső, azt is megcsináljuk.</p>
+      <p>És ha már van szép logód, kerüljön rá valamire: bögrére, táskára, névjegyre.</p>
     </div>
+    <img src="assets/arculat.svg" width="670" height="412" loading="lazy" alt="Tollrajz: laptopon egy honlap, mellette vászontáska, bögre és névjegykártyák, mindegyiken ugyanaz a cégjel">
   </div>
 </section>
 
 <section class="ref" id="referenciak">
   <div class="w">
-    <h2>Referenciák</h2>
-    <div class="refsor">
-      <img class="kep" src="assets/ref-nemere.webp" width="1500" height="641" loading="lazy" alt="A Nemere Apartmanház épülete és kertje Balatonkenesén">
-      <div>
-        <img class="rlogo" src="assets/ref-nemere.svg" alt="Nemere Apartmanház, Balatonkenese" loading="lazy">
-        <p>A BalaBooker itt született, a saját apartmanházunkban. Öt apartman foglalásait vezetjük benne: a telefonosakat és azokat is, amik a Booking.com-ról és a Szallas.hu-ról érkeznek.</p>
-        <p>A visszaigazolás, az érkezési tudnivalók és a köszönő levél is innen indul. A ház honlapja és szórólapja szintén a mi munkánk.</p>
-        <p><a href="https://www.nemereapartmans.com" rel="noopener">www.nemereapartmans.com</a></p>
-        <p class="apro">NTAK-regisztrációs szám: EG24094711</p>
-      </div>
+    <figure class="kepes"><img src="assets/ref-nemere.webp" width="1500" height="641" loading="lazy" alt="A Nemere Apartmanház épülete és kertje Balatonkenesén"></figure>
+    <div>
+      <h2>Referenciák</h2>
+      <img class="rlogo" src="assets/ref-nemere.svg" alt="Nemere Apartmanház, Balatonkenese" loading="lazy">
+      <p>A BalaBooker itt született, a saját apartmanházunkban. Öt apartman foglalásait vezetjük benne: a telefonosakat és azokat is, amik a Booking.com-ról és a <span class="egyben">Szallas.hu-ról</span> érkeznek.</p>
+      <p>A ház honlapja és szórólapja szintén a mi munkánk.</p>
+      <p><a href="https://www.nemereapartmans.com" rel="noopener">www.nemereapartmans.com</a></p>
+      <p class="apro">NTAK-regisztrációs szám: EG24094711</p>
     </div>
   </div>
 </section>
 
 <section class="arak" id="arak">
   <div class="w">
-    <h2>Egyedi ár, megbeszélés és igények alapján</h2>
-    <div>
+    <div class="armond">
+      <h2>Egyedi ár, megbeszélés és igények alapján</h2>
       <p>Másra van szüksége egy ötapartmanos háznak, és másra egy fodrászszalonnak. Írd meg, mivel foglalkozol és hogyan foglalnak most nálad, abból már tudunk árat mondani.</p>
-      <a class="gomb" href="#kontakt">Kérek árat</a>
+      <p>Havidíj nincs, a rendszerért évente egyszer kell fizetni.</p>
     </div>
-  </div>
-</section>
-<section class="kontakt" id="kontakt">
-  <div class="w">
-    <h2>Írj egy képeslapot</h2>
-    <form class="lap" id="lap">
-      <div class="uzenet">
+    <div id="kontakt">
+      <form class="lap" id="lap" aria-label="Képeslap Martinnak">
+        <div class="belyeg"><img src="assets/logo-ferde.svg" alt="" width="1200" height="695"></div>
+        <div class="uzenet">
         <p>Szia Martin!</p>
         <p>Van egy <label class="rejtett" for="kmi">Mivel foglalkozol?</label><select id="kmi"><option>apartmanom</option><option>panzióm</option><option>esküvői helyszínem</option><option>fodrászszalonom</option><option>kozmetikám</option><option>másféle vállalkozásom</option></select> <span class="egyben">itt: <label class="rejtett" for="khol">Település</label><input id="khol" type="text" autocomplete="address-level2" placeholder="település">.</span></p>
         <p>Most <label class="rejtett" for="kmost">Hogyan foglalnak most?</label><select id="kmost"><option>telefonon</option><option>e-mailben</option><option>füzetbe írva</option><option>portálokon keresztül</option><option>mindenhogy egyszerre</option></select> foglalnak nálam.</p>
         <fieldset><legend>Ez érdekelne:</legend>
           <label><input type="checkbox" id="k1" value="foglalórendszer" checked>foglalórendszer</label><label><input type="checkbox" id="k2" value="honlap">honlap</label><label><input type="checkbox" id="k3" value="arculat">arculat</label><label><input type="checkbox" id="k4" value="logózott tárgyak">logózott tárgyak</label></fieldset>
         <p>Üdv, <label class="rejtett" for="kki">Neved</label><input id="kki" type="text" autocomplete="name" placeholder="a neved"></p>
-      </div>
-      <div class="cimzes">
-        <div class="belyeg"><img src="assets/logo-ferde.svg" alt="" width="1200" height="695"></div>
-        <address><span>Martin</span><span>BalaBooker</span><a href="mailto:martin@teknostile.hu">martin@teknostile.hu</a></address>
-        <div class="gombok"><button class="gomb" type="submit">Feladom e-mailben</button><button class="gomb ures" type="button" id="kmasol">Szöveg másolása</button></div>
+        </div>
+        <div class="felad"><button class="gomb" type="submit">Feladom e-mailben</button><button class="szovg" type="button" id="kmasol">Szöveg másolása</button></div>
         <p class="apro" id="kall" role="status">A leveleződ nyílik meg, kész szöveggel. Te küldöd el.</p>
-      </div>
-    </form>
+      </form>
+      <p class="cimem">Vagy írj közvetlenül: <a href="mailto:martin@teknostile.hu">martin@teknostile.hu</a></p>
+    </div>
   </div>
 </section>
 
