@@ -162,7 +162,7 @@ dialog{border-radius:0;height:100dvh}.dfej .be{order:1}.valto{order:2;width:100%
 .irat dl{margin:16px 0}.irat dl div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 24px;padding:9px 0;border-top:1px solid #c9dfe5}.irat dl div:last-child{border-bottom:1px solid #c9dfe5}
 .irat dt{font-weight:650}.irat dd{margin:0}
 .irat ul{margin:14px 0;padding-left:1.2em}.irat li+li{margin-top:10px}.irat li::marker{color:var(--nad)}
-.pontok p{display:grid;grid-template-columns:3.1em minmax(0,1fr)}.pontok p>span{color:var(--kek);font-weight:650}
+.pontok p{position:relative;padding-left:3.1em}.pontok p>span:first-child{position:absolute;left:0;color:var(--kek);font-weight:650}
 .irat .kiemelt{margin:18px 0;padding:14px 18px;border-radius:12px;background:var(--para)}
 @media(max-width:560px){.irat{padding-top:36px}.irat dl div{grid-template-columns:1fr;gap:0}.menu .vissza{font-size:15px;text-align:right}}
 @media print{.menu .vissza,.lab{display:none}}
