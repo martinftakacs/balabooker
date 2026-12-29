@@ -57,6 +57,12 @@ h1{font-size:clamp(25px,2.95vw,39px);font-weight:600;line-height:1.26;letter-spa
 .lapok:has(.nagy) li{transform:scale(.95)}.lapok li.nagy{position:relative;z-index:2;transform:scale(1.16)}
 .lapok .kek{background:var(--kek);color:#fff}.lapok .zol{background:var(--zoldkek);color:#fff}.lapok .vil{background:var(--vilagos)}.lapok .nad{background:var(--nad)}
 
+/* szállásoknak: portálok és a saját naptár */
+.szallas{padding:20px 0 60px}
+.szallas .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 72px;align-items:center}
+.szallas svg{display:block;width:100%;height:auto;font-family:Besley,Georgia,serif}
+.szallas p{max-width:32em;margin-top:18px;font-size:18px}.szallas .apro{font-size:15px}
+
 /* arculat */
 .arculat{padding:40px 0 60px}
 .arculat .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 72px;align-items:center}
@@ -136,7 +142,7 @@ dialog::backdrop{background:rgb(8 58 91/.72)}
 .fej::before{width:200%;left:-62%;top:120px}
 .figura{width:min(430px,100%);margin-inline:auto}
 .lapok{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(38px,auto);gap:10px}.lapok li{grid-area:var(--mr)/var(--mc)/span var(--mh)/span var(--mw)}.lapok li.nagy{transform:scale(1.1)}
-.arculat .w,.arak .w{grid-template-columns:1fr}
+.szallas .w,.arculat .w,.arak .w{grid-template-columns:1fr}.szallas svg{order:2}
 .dtest{grid-template-columns:1fr}
 .lepes{flex-direction:column;align-items:flex-start;gap:14px}.lepes p{min-height:6.4em}
 }
