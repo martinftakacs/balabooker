@@ -80,6 +80,13 @@ $('lapok').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse'
 let bokes = 'mouse'; document.addEventListener('pointerdown', e => { bokes = e.pointerType; });
 document.addEventListener('click', e => { if (bokes === 'mouse') return; const l = e.target.closest('#lapok li'); nagyit(l && !l.classList.contains('nagy') ? l : null); });
 
+/* ---------- Cégadatok: a cégnévre kattintva nyílik és csukódik ---------- */
+document.documentElement.classList.add('js');
+{ const ceg = $('ceg'), ad = $('cegadatok'), valt = ki => { ad.classList.toggle('ki', ki); ceg.setAttribute('aria-expanded', ki); };
+  ceg.setAttribute('role', 'button'); valt(location.hash === '#cegadatok');
+  const nyom = e => { e.preventDefault(); valt(!ad.classList.contains('ki')); if (ad.classList.contains('ki')) ad.scrollIntoView({ block: 'nearest' }); };
+  ceg.addEventListener('click', nyom); ceg.addEventListener('keydown', e => { if (e.key === ' ') nyom(e); }); }
+
 /* ---------- 3. Képeslap: a kitöltött mondatokból levél lesz ---------- */
 const szoveg = () => {
   const e = id => $(id).value.trim(), mi = ['k1', 'k2', 'k3', 'k4'].filter(i => $(i).checked).map(i => $(i).value);
