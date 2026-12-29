@@ -86,9 +86,10 @@ function kep(t) {
 
 let ido = 0, megy = !keves.matches, latszik = true, ora = 0;
 const lep = () => { ido = (ido + 1 / 12) % HOSSZ; if (Math.round(ido * 12) % 2 === 0) kocka++; kep(ido); };
-const allit = () => { clearInterval(ora); if (megy && latszik && !document.hidden) ora = setInterval(lep, 1000 / 12); $('szunet').textContent = megy ? 'Megállítom' : 'Elindítom'; };
+const allit = () => { clearInterval(ora); if (megy && latszik && !document.hidden) ora = setInterval(lep, 1000 / 12); };
 kep(megy ? 0 : 5.8); allit();
-$('szunet').onclick = () => { megy = !megy; allit(); };
+/* kattintásra megáll, illetve újraindul */
+$('fig').onclick = () => { megy = !megy; allit(); };
 new IntersectionObserver(([e]) => { latszik = e.isIntersecting; allit(); }).observe($('fig'));
 document.addEventListener('visibilitychange', allit);
 window.figuraAll = t => { megy = false; allit(); kep(t); };
