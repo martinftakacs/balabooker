@@ -11,7 +11,7 @@ const mer = document.createElementNS('http://www.w3.org/2000/svg', 'path'), tar 
 const sim = (p, zart) => { let d = ''; const n = p.length; if (zart) { for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], m = `${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}`; d += i ? `Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${m}` : `M${m}`; } return d + `Q${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)} ${((p[0][0] + p[1][0]) / 2).toFixed(1)} ${((p[0][1] + p[1][1]) / 2).toFixed(1)}Z`; } d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`; for (let i = 1; i < n - 1; i++) d += `Q${p[i][0].toFixed(1)} ${p[i][1].toFixed(1)} ${((p[i][0] + p[i + 1][0]) / 2).toFixed(1)} ${((p[i][1] + p[i + 1][1]) / 2).toFixed(1)}`; return d + `L${p[n - 1][0].toFixed(1)} ${p[n - 1][1].toFixed(1)}`; };
 const el = d => { if (!tar[d]) { mer.setAttribute('d', d); const L = mer.getTotalLength(), n = Math.max(4, Math.round(L / 7)), z = /z\s*$/i.test(d), P = []; for (let i = 0; i < n + (z ? 0 : 1); i++) { const q = mer.getPointAtLength(L * i / n); P.push([q.x, q.y]); } tar[d] = [0, 1, 2].map(k => sim(P.map(([x, y], i) => [x + zaj(i, k) * .8, y + zaj(i + 9, k) * .8]), z)); } return tar[d][kocka % 3]; };
 const forma = (d, f) => `<path d="${el(d)}" fill="${f}" stroke="${T}" stroke-width="${INK}" stroke-linejoin="round"/>`;
-const vonal = (d, w = INK * .8) => `<path d="${el(d)}" fill="none" stroke="${T}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const vonal = (d, w = INK * .8) => `<path d="${d.split(/(?=M)/).map(el).join('')}" fill="none" stroke="${T}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const ujj = (d, w, f = BOR) => `<path d="${d}" fill="none" stroke="${T}" stroke-width="${w + INK * 1.7}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 /* kar: váll–könyök–csukló, változó vastagsággal */
@@ -38,6 +38,18 @@ const kezTel = (x, y, r, nyom, kesz) => `<g transform="translate(${x} ${y}) rota
 <g transform="translate(-31 -43) rotate(-8)"><rect x="-23" y="-45" width="46" height="90" rx="8" fill="${T}"/>${naptar(kesz)}${forma('M-25-5C-20-9-12-7-12 0C-12 5-15 7-18 7C-11 8-11 18-17 19C-11 20-12 29-18 30C-13 32-15 39-21 39L-27 38C-31 34-32 31-30 28C-33 25-33 21-31 18C-33 15-33 9-31 6C-32 1-30-3-25-5Z', BOR)}${vonal('M-31 6.5L-18 7', 3)}${vonal('M-31 18.5L-17 19', 3)}${vonal('M-30 29.5L-18 30', 3)}</g>
 <g transform="rotate(${(12 - 20 * nyom).toFixed(1)} 0 -4) translate(${(-1 * nyom).toFixed(1)} ${(9 * nyom).toFixed(1)})"><path d="${HUV}Z" fill="${BOR}"/>${vonal(HUV, INK)}</g><path d="M9-15L9 15L-4 13L-6 2L2-14Z" fill="${BOR}"/>${vonal('M6-13L9-13', INK)}</g>`;
 const kezLajk = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(.92)">${forma('M8-14C-2-15-9-20-12-28C-15-36-15-44-14-52C-13-60-24-63-28-55C-31-47-30-37-33-29C-35-23-39-21-44-19C-52-17-53-9-49-5C-54-1-54 6-49 9C-53 12-52 19-47 21C-49 26-46 31-40 31C-27 33-10 28 8 14Z', BOR)}${vonal('M-40-19L-27-19C-18-18-18-7-25-5L-48-5', 3.2)}${vonal('M-25-5C-17-4-17 7-24 9L-48 9', 3.2)}${vonal('M-24 9C-17 10-18 19-25 21L-46 21', 3.2)}${vonal('M-25 21C-20 22-21 29-28 31', 3.2)}${vonal('M-12-27C-13-20-11-14-8-9', 3.2)}</g>`;
+
+/* fejek és gallér; a társasjáték is ezeket használja */
+const ARC = 'M252 62C242 76 239 88 239 99C239 105 232 114 226 122C223 127 227 131 236 131C236 134 234 137 235 140C236 142 236 144 236 146C235 158 242 168 254 169C272 170 288 160 296 146L318 118L306 58Z', NYAK = 'M262 150L258 186C274 200 302 198 322 180L312 128Z';
+const ful = () => forma('M302 106C314 98 324 108 320 120C317 130 308 134 302 128Z', BOR) + vonal('M308 113Q314 113 311 122', 2.6);
+const szaj = mos => mos ? `<path d="M238 143Q250 160 268 144Q252 147 238 143Z" fill="${T}" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>` : vonal('M239 146Q247 149 256 145', 3.6);
+const ferfiFej = (lefele, mos, pis) => forma(NYAK, BOR) + forma(ARC, BOR) + forma('M248 84C230 58 252 28 292 30C334 30 356 62 348 104C344 126 332 144 318 152C310 144 308 132 308 122C304 116 300 112 298 104C296 92 288 84 276 86C266 88 256 88 248 84Z', T) + ful()
+  + `<circle cx="256" cy="107" r="14" fill="#fff" fill-opacity=".6" stroke="${T}" stroke-width="3.6"/>` + vonal('M270 105L302 110', 3.4) + vonal('M242 105L238 103', 3.4)
+  + (pis ? vonal('M249 108L259 108', 3.4) : `<ellipse cx="${mos ? 252 : 251}" cy="${lefele ? 111 : 107}" rx="3.4" ry="4.6" fill="${T}"/>`) + vonal(mos ? 'M246 84Q254 78 264 82' : 'M246 88Q254 83 264 87', 4.2) + szaj(mos);
+const noiFej = (lefele, mos) => forma('M300 60C348 66 356 110 350 146C346 172 352 186 344 200C326 212 300 208 292 196Z', PULI2) + forma(NYAK, BOR) + forma(ARC, BOR)
+  + forma('M249 86C228 56 252 24 294 26C340 28 360 64 354 110C350 142 358 170 346 194C336 204 322 202 316 194C326 172 318 150 316 132L306 126C304 108 296 92 278 84C268 90 258 92 249 86Z', PULI) + vonal('M280 44C312 46 332 70 334 104', 2.8) + vonal('M336 124C332 148 340 164 336 184', 2.8) + ful() + `<circle cx="309" cy="137" r="4.5" fill="${ZOLD}" stroke="${T}" stroke-width="2.6"/>`
+  + `<ellipse cx="252" cy="${lefele ? 112 : 107}" rx="3.8" ry="5.2" fill="${T}"/>` + vonal(lefele ? 'M246 105Q253 101 261 105' : 'M245 100Q252 95 261 99', 3) + vonal('M246 87Q254 81 264 86', 3.4) + szaj(mos);
+const galler = szin => forma('M256 182C274 200 306 200 326 178L330 190C308 214 270 214 252 196Z', szin);
 
 /* időzítés */
 const sima = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -67,12 +79,7 @@ function kep(t) {
   s += zseb;
   s += `<g transform="translate(0 ${leg})">` + forma('M262 176C238 188 222 222 220 262C218 306 226 348 230 382C268 394 322 396 360 388C364 344 366 304 364 262C362 218 346 190 318 174Z', PULI) + vonal('M229 368C268 380 322 382 360 374', INK * .75) + '</g>';
   /* fej */
-  s += `<g transform="translate(0 ${leg}) rotate(${fej} 292 172)">` + forma('M262 150L258 186C274 200 302 198 322 180L312 128Z', BOR) + forma('M252 62C242 76 239 88 239 99C239 105 232 114 226 122C223 127 227 131 236 131C236 134 234 137 235 140C236 142 236 144 236 146C235 158 242 168 254 169C272 170 288 160 296 146L318 118L306 58Z', BOR);
-  s += forma('M248 84C230 58 252 28 292 30C334 30 356 62 348 104C344 126 332 144 318 152C310 144 308 132 308 122C304 116 300 112 298 104C296 92 288 84 276 86C266 88 256 88 248 84Z', T);
-  s += forma('M302 106C314 98 324 108 320 120C317 130 308 134 302 128Z', BOR) + vonal('M308 113Q314 113 311 122', 2.6);
-  s += `<circle cx="256" cy="107" r="14" fill="#fff" fill-opacity=".6" stroke="${T}" stroke-width="3.6"/>` + vonal('M270 105L302 110', 3.4) + vonal('M242 105L238 103', 3.4) + (pis ? vonal('M249 108L259 108', 3.4) : `<ellipse cx="${mos ? 252 : 251}" cy="${fej < -5 ? 111 : 107}" rx="3.4" ry="4.6" fill="${T}"/>`) + vonal(mos ? 'M246 84Q254 78 264 82' : 'M246 88Q254 83 264 87', 4.2);
-  s += mos ? `<path d="M238 143Q250 160 268 144Q252 147 238 143Z" fill="${T}" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>` : vonal('M239 146Q247 149 256 145', 3.6);
-  s += '</g>' + `<path d="${el('M256 182C274 200 306 200 326 178L330 190C308 214 270 214 252 196Z')}" transform="translate(0 ${leg})" fill="${PULI}" stroke="${T}" stroke-width="${INK}" stroke-linejoin="round"/>`;
+  s += `<g transform="translate(0 ${leg}) rotate(${fej} 292 172)">${ferfiFej(fej < -5, mos, pis)}</g><g transform="translate(0 ${leg})">${galler(PULI)}</g>`;
   if (!telefonos) s += k1;
   s += A.svg + vonal(`M${A.kon[0] - 6} ${A.kon[1] - 9}Q${A.kon[0] + 3} ${A.kon[1]} ${A.kon[0] + 1} ${A.kon[1] + 10}`, 2.6);
   if (telefonos) s += k1 + A.man;          /* a telefont tartó kéz a kar elé kerül, a mandzsetta marad legfelül */
@@ -92,5 +99,6 @@ kep(megy ? 0 : 5.8); allit();
 $('fig').onclick = () => { megy = !megy; allit(); };
 new IntersectionObserver(([e]) => { latszik = e.isIntersecting; allit(); }).observe($('fig'));
 document.addEventListener('visibilitychange', allit);
+window.BBrajz = { forma, vonal, kezTel, kezLajk, ferfiFej, noiFej, galler, ruhaujj, konyok };
 window.figuraAll = t => { megy = false; allit(); kep(t); };
 }
