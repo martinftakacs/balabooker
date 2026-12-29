@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://martinftakacs.github.io/balabooker/assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/besley-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <header class="fej">
@@ -38,8 +38,8 @@
     <h2>Így jut el hozzád az ügyfél</h2>
     <svg id="tabla" role="group" aria-label="Társasjátéktábla öt állomással"></svg>
     <div class="lepes">
-      <div aria-live="polite"><h3 id="lcim"></h3><p id="lsz"></p></div>
-      <div class="gombok"><button class="gomb ures" id="vissza" type="button">Vissza</button><button class="gomb" id="elore" type="button">Lépek egyet</button></div>
+      <div aria-live="polite"><h3 class="rejtett" id="lcim"></h3><p id="lsz"></p></div>
+      <nav id="lepcso" aria-label="Lépések"></nav>
     </div>
   </div>
 </section>
@@ -128,8 +128,8 @@
   <div class="dtest" id="dweb"></div><div id="dbelso" hidden></div>
 </dialog>
 <noscript><style>.lepes{display:none}</style></noscript>
-<script src="assets/figura.js?v=5"></script>
-<script src="assets/oldal.js?v=3"></script>
+<script src="assets/figura.js?v=6"></script>
+<script src="assets/oldal.js?v=4"></script>
 <script src="assets/demo-levelek.js?v=2"></script>
 <script src="assets/demo.js?v=2"></script>
 </body>

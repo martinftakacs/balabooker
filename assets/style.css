@@ -35,14 +35,17 @@ h1{font-size:clamp(31px,4.25vw,55px);color:var(--kek)}
 .figura svg{cursor:pointer;display:block;width:100%;max-height:640px;overflow:visible}
 
 /* társasjáték */
-.kocka{background:conic-gradient(var(--zoldkek) 25%,#fff 0 50%,var(--zoldkek) 0 75%,#fff 0) 50% 0/96px 96px;padding:72px 0}
-.tabla{background:#fff;border:10px solid var(--nad);outline:3px solid var(--melykek);border-radius:14px;padding:clamp(20px,3vw,40px)}
-.tabla svg{display:block;width:100%;height:auto;margin-top:8px}
+.kocka{height:420vh;background:conic-gradient(#c3e9ef 25%,#fff 0 50%,#c3e9ef 0 75%,#fff 0) 50% 0/96px 96px}
+.tabla{position:sticky;top:4vh;top:4svh;display:flex;flex-direction:column;height:92vh;height:92svh;padding:clamp(18px,2.6vw,34px) clamp(16px,3vw,44px);background:#fff;border-radius:28px;overflow:hidden}
+.tabla svg{flex:1;display:block;width:auto;min-height:0;margin:0 calc(-1*clamp(16px,3vw,44px));-webkit-mask:linear-gradient(transparent,#000 34px,#000 calc(100% - 34px),transparent);mask:linear-gradient(transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+.kocka.all{height:auto;padding:48px 0}.kocka.all .tabla{position:static;height:auto}.kocka.all .tabla svg{flex:none;-webkit-mask:none;mask:none;aspect-ratio:1100/540}
 .allomas{cursor:pointer}.allomas:focus-visible{outline:none}.allomas:focus-visible .gyuru{stroke:var(--nad);stroke-width:9}
-.lepes{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center;border-top:3px solid var(--melykek);padding-top:22px;margin-top:10px}
-.lepes h3{font-size:25px;color:var(--kek);margin-bottom:4px}
-.lepes p{min-height:3.2em;max-width:38em}
-.lepes .gombok{margin:0}
+.lepes{display:flex;gap:20px 40px;align-items:center;justify-content:space-between}
+.lepes p{max-width:34em;min-height:3.2em;font-size:clamp(18px,1.7vw,22px)}
+#lepcso{display:flex;flex:none;border:3px solid var(--melykek)}
+#lepcso button{width:46px;height:46px;padding:0;border:0;background:#fff;color:var(--melykek);font:700 17px Besley,serif;cursor:pointer}
+#lepcso button+button{border-left:3px solid var(--melykek)}
+#lepcso button:hover{background:var(--para)}#lepcso button[aria-current]{background:var(--nad)}
 
 /* amit tud */
 .fal{padding:96px 0}
@@ -132,15 +135,15 @@ dialog::backdrop{background:rgb(8 58 91/.72)}
 .lapok li{grid-column:span 12;min-height:0}.lapok li.l4,.lapok li.l5,.lapok li.l6{grid-column:span 6}.lap{grid-template-columns:1fr}.cimzes{margin:0;padding:28px 32px 36px;border-left:0;border-top:3px solid var(--vilagos)}
 .arculat .w,.arak .w{grid-template-columns:1fr}
 .dtest{grid-template-columns:1fr}
-.lepes{grid-template-columns:1fr}
+.lepes{flex-direction:column;align-items:flex-start;gap:14px}.lepes p{min-height:6.4em}
 }
 @media(max-width:560px){
 .menu nav{gap:16px}.menu img{width:168px}
-.kocka{background-size:64px 64px;padding:40px 0}.kocka .w{width:calc(100% - 24px)}
-.tabla{border-width:7px;padding:18px 14px}
+.kocka{background-size:64px 64px}.kocka .w{width:calc(100% - 24px)}
+.tabla{border-radius:22px}.kocka.all .tabla svg{aspect-ratio:390/850}
 .fal{padding:64px 0}.lapok{gap:12px}.lapok li,.lapok li.l4,.lapok li.l5,.lapok li.l6{grid-column:span 12;padding:22px 24px;border-radius:22px;font-size:19px}.uzenet{padding:26px 22px}.cimzes{padding:24px 22px 30px}.uzenet select{max-width:100%}
 .arak{padding:72px 0}.ref{padding-top:64px}.valto button{padding:0 8px}
-.lepes .gombok{display:grid;grid-template-columns:1fr 1.4fr}.lepes .gomb{padding-inline:10px}
+#lepcso{align-self:stretch}#lepcso button{flex:1}
 dialog{border-radius:0;height:100dvh}.dfej .be{order:1}.valto{order:2;width:100%}.valto button{flex:1}.old{padding-inline:16px}.dfej{padding-inline:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

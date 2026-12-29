@@ -4,7 +4,7 @@ Statikus oldal, nincs build lépés. GitHub Pages: Settings → Pages → Deploy
 
 - `index.html` – minden szöveg, ami nem ábra
 - `assets/figura.js` – a fejléc rajzolt figurája (12 kocka/mp)
-- `assets/oldal.js` – társasjáték (`lepesek`) és a kontakt képeslapja (e-mailt állít össze)
+- `assets/oldal.js` – görgetésre lépő társasjáték (`lepesek`), ráközelítő kamerával és a kontakt képeslapja (e-mailt állít össze)
 - `assets/demo.js` – a demo: a webes foglaló és a „szerver” utánzata; kitalált adatok, semmit nem küld és nem tárol
 - `assets/demo-levelek.js` – a demo levélsablonjai
 - `demo/belso.html` – a belső foglaló demo-másolata, a főoldal ágyazza be (önállóan nem működik)
