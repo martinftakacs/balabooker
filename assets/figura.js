@@ -23,22 +23,27 @@ function ruhaujj(S, E, W, szin) {
   P.forEach((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(n, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, t = i / n, w = 31 - 11 * t + (t > .42 && t < .6 ? 1.5 : 0) - (t > .93 ? 2 : 0) + zaj(i, kocka) * .5; for (const [ol, e] of [[bal, 1], [jobb, -1]]) { const q = [p[0] - e * dy / l * w, p[1] + e * dx / l * w]; q.ki = i > 2 && i < n - 3 && P.some((c, j) => Math.abs(j - i) > 1 && Math.hypot(c[0] - q[0], c[1] - q[1]) < w - 3); ol.push(q); } });
   /* éles hajlatnál a belső vonal ne gabalyodjon össze */
   const tiszta = q => q.filter(p => !p.ki);
-  const s = q => q.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L'), m = n - 3, ir = Math.atan2(W[1] - B[1], W[0] - B[0]) * 180 / Math.PI;
+  const s = q => sim(q.filter((p, i) => i % 2 === 0 || i === q.length - 1), false).slice(1), m = n - 3, ir = Math.atan2(W[1] - B[1], W[0] - B[0]) * 180 / Math.PI;
   const kon = [E[0] * .55 + (A[0] + B[0]) * .225, E[1] * .55 + (A[1] + B[1]) * .225];
-  return { ir, svg: `<circle cx="${S[0]}" cy="${S[1]}" r="30" fill="${szin}"/><path d="M${s(tiszta(bal))}L${s(tiszta(jobb).reverse())}Z" fill="${szin}"/><path d="M${s(tiszta(bal.slice(3)))}L${s(tiszta(jobb.slice(3)).reverse())}" fill="none" stroke="${T}" stroke-width="${INK}" stroke-linejoin="round" stroke-linecap="round"/><path d="M${bal[m].map(v => v.toFixed(1)).join(' ')}L${jobb[m].map(v => v.toFixed(1)).join(' ')}" stroke="${T}" stroke-width="${INK * .75}"/>`, kon };
+  const man = `<path d="M${bal[m].map(v => v.toFixed(1)).join(' ')}L${bal[n].map(v => v.toFixed(1)).join(' ')}L${jobb[n].map(v => v.toFixed(1)).join(' ')}L${jobb[m].map(v => v.toFixed(1)).join(' ')}Z" fill="${szin}" stroke="${T}" stroke-width="${INK}" stroke-linejoin="round"/>`;
+  return { ir, man, svg: `<circle cx="${S[0]}" cy="${S[1]}" r="30" fill="${szin}"/><path d="M${s(tiszta(bal))}L${s(tiszta(jobb).reverse())}Z" fill="${szin}"/><path d="M${s(tiszta(bal.slice(3)))}L${s(tiszta(jobb.slice(3)).reverse())}" fill="none" stroke="${T}" stroke-width="${INK}" stroke-linejoin="round" stroke-linecap="round"/><path d="M${bal[m].map(v => v.toFixed(1)).join(' ')}L${jobb[m].map(v => v.toFixed(1)).join(' ')}" stroke="${T}" stroke-width="${INK * .75}"/>`, kon };
 }
 
-/* kezek; a csukló az origó */
-const kezLe = (x, y, r, tel) => `<g transform="translate(${x} ${y}) rotate(${r})">${tel ? `<g transform="translate(1 54)"><rect x="-25" y="-34" width="50" height="96" rx="9" fill="${T}"/></g>` : ''}${forma('M-13-8C-17 8-18 24-15 38C-13 53-8 63 0 63C8 63 14 53 15 38C16 24 15 8 13-8Z', BOR)}${vonal('M-5 61L-4 41')}${vonal('M5 60L5 42')}${ujj('M-11 10Q-20 22-17 38', 9)}</g>`;
-const naptar = kesz => kesz ? `<rect x="-21" y="-43" width="42" height="86" rx="3" fill="${ZOLD}"/><path d="M-12 0L-3 10L13-11" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` : `<rect x="-21" y="-43" width="42" height="86" rx="3" fill="#fff"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<rect x="${-17 + i % 3 * 12}" y="${-37 + (i / 3 | 0) * 12}" width="10" height="10" rx="1.5" fill="${i === 4 ? PULI : FARM}"/>`).join('')}<rect x="-17" y="6" width="34" height="14" rx="3" fill="${ZOLD}"/>`;
-const kezTel = (x, y, r, nyom, kesz) => `<g transform="translate(${x} ${y}) rotate(${r})">${forma('M8-15C-8-28-30-40-46-32C-60-22-56 10-42 17C-22 23-4 18 9 15Z', BOR)}<g transform="translate(-36 -54) rotate(-8)"><rect x="-27" y="-52" width="54" height="104" rx="10" fill="${T}"/>${naptar(kesz)}${ujj('M-32 8L-24 8', 12)}${ujj('M-33 24L-24 24', 12)}${ujj('M-32 40L-24 40', 11)}</g>${ujj(`M-2 2Q-6-22 ${-12 - 20 * nyom} ${-46 + 6 * nyom}`, 14)}</g>`;
-const kezLajk = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})">${forma('M10-15C-4-26-26-28-38-20L-40 28C-26 40-4 32 10 15Z', BOR)}${ujj('M-20-14Q-28-34-25-56', 16)}${ujj('M-24-10L-46-9', 13)}${ujj('M-22 4L-49 5', 13)}${ujj('M-22 18L-47 19', 13)}${ujj('M-20 31L-42 31', 11)}</g>`;
+/* kezek; a csukló az origó. Mindegyik egyetlen összefüggő kontúr, az ujjakat csak rövid belső vonalak választják el. */
+const telHat = `<rect x="-22" y="18" width="44" height="90" rx="8" fill="${T}"/>`;
+const kezLe = (x, y, r, tel) => `<g transform="translate(${x} ${y}) rotate(${r})">${tel ? telHat : ''}${forma('M-11-9C-12 1-16 8-19 16C-22 25-22 33-18 35C-14 36-12 31-10 26C-10 35-11 44-9 51C-7 59-1 60 2 55C6 58 11 54 11 47C14 39 14 24 13 12C13 4 12-2 11-9Z', BOR)}${vonal('M2 54C1 48 1 42 2 36', 3)}${vonal('M-10 26C-9 21-9 17-10 13', 3)}</g>`;
+const naptar = kesz => kesz ? `<rect x="-18" y="-37" width="36" height="74" rx="3" fill="${ZOLD}"/><path d="M-9-12L-2-4L11-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` : `<rect x="-18" y="-37" width="36" height="74" rx="3" fill="#fff"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<rect x="${-14.5 + i % 3 * 10}" y="${-32 + (i / 3 | 0) * 10}" width="8.5" height="8.5" rx="1.5" fill="${i === 4 ? PULI : FARM}"/>`).join('')}<rect x="-14.5" y="3" width="29" height="12" rx="3" fill="${ZOLD}"/>`;
+const HUV = 'M6-13C0-16-4-22-6-30C-8-40-13-49-20-54C-26-58-32-52-28-46C-23-39-22-32-22-24C-22-12-16-3-7 3';
+const kezTel = (x, y, r, nyom, kesz) => `<g transform="translate(${x} ${y}) rotate(${r})">${forma('M6-13C-2-16-6-20-10-28L-50-28C-56-18-55-5-48 3C-40 12-18 17 7 13Z', BOR)}
+<g transform="translate(-31 -43) rotate(-8)"><rect x="-23" y="-45" width="46" height="90" rx="8" fill="${T}"/>${naptar(kesz)}${forma('M-25-5C-20-9-12-7-12 0C-12 5-15 7-18 7C-11 8-11 18-17 19C-11 20-12 29-18 30C-13 32-15 39-21 39L-27 38C-31 34-32 31-30 28C-33 25-33 21-31 18C-33 15-33 9-31 6C-32 1-30-3-25-5Z', BOR)}${vonal('M-31 6.5L-18 7', 3)}${vonal('M-31 18.5L-17 19', 3)}${vonal('M-30 29.5L-18 30', 3)}</g>
+<g transform="rotate(${(12 - 20 * nyom).toFixed(1)} 0 -4) translate(${(-1 * nyom).toFixed(1)} ${(9 * nyom).toFixed(1)})"><path d="${HUV}Z" fill="${BOR}"/>${vonal(HUV, INK)}</g><path d="M9-15L9 15L-4 13L-6 2L2-14Z" fill="${BOR}"/>${vonal('M6-13L9-13', INK)}</g>`;
+const kezLajk = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(.92)">${forma('M8-14C-2-15-9-20-12-28C-15-36-15-44-14-52C-13-60-24-63-28-55C-31-47-30-37-33-29C-35-23-39-21-44-19C-52-17-53-9-49-5C-54-1-54 6-49 9C-53 12-52 19-47 21C-49 26-46 31-40 31C-27 33-10 28 8 14Z', BOR)}${vonal('M-40-19L-27-19C-18-18-18-7-25-5L-48-5', 3.2)}${vonal('M-25-5C-17-4-17 7-24 9L-48 9', 3.2)}${vonal('M-24 9C-17 10-18 19-25 21L-46 21', 3.2)}${vonal('M-25 21C-20 22-21 29-28 31', 3.2)}${vonal('M-12-27C-13-20-11-14-8-9', 3.2)}</g>`;
 
 /* időzítés */
 const sima = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 const ert = (k, t) => { let i = 1; while (i < k.length - 1 && k[i][0] < t) i++; const a = k[i - 1], b = k[i], u = sima(Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0])))); return a.slice(1).map((v, j) => v + (b[j + 1] - v) * u); };
 const HOSSZ = 9.5;
-const kozel = [[0, 296, 440], [.7, 296, 440], [1.05, 312, 420], [1.5, 350, 398], [1.9, 350, 404], [2.35, 356, 322], [2.95, 196, 318], [3.15, 200, 324], [6.9, 200, 324], [7.45, 356, 322], [7.9, 350, 404], [8.2, 350, 400], [8.8, 296, 440], [9.5, 296, 440]];
+const kozel = [[0, 296, 440], [.7, 296, 440], [1.1, 330, 372], [1.5, 343, 384], [1.85, 343, 386], [2.4, 345, 303], [3, 200, 320], [6.9, 200, 320], [7.45, 345, 303], [7.95, 343, 386], [8.2, 343, 384], [8.5, 332, 370], [8.95, 296, 440], [9.5, 296, 440]];
 const tavol = [[0, 262, 436], [4.3, 262, 436], [4.75, 270, 424], [5.25, 96, 256], [5.45, 102, 268], [6.3, 102, 268], [6.9, 262, 436], [9.5, 262, 436]];
 const fejF = [[0, 0], [.9, 3], [1.7, 6], [2.4, 3], [3, -9], [4.2, -9], [4.6, 2], [6.6, 2], [7.4, 5], [8.6, 0], [9.5, 0]];
 const BETU = [...'FOGLALVA']; let HELY = [];
@@ -49,17 +54,17 @@ function kep(t) {
   const leg = Math.sin(t * 2.2) * 1.4, [kx, ky] = ert(kozel, t), [tx, ty] = ert(tavol, t), fej = ert(fejF, t)[0];
   const S1 = [312, 222 + leg], S2 = [282, 224 + leg];
   const [E1, W1] = konyok(S1, [kx, ky], 118, 108), [E2, W2] = konyok(S2, [tx, ty], 114, 106), A = ruhaujj(S1, E1, W1, PULI), B = ruhaujj(S2, E2, W2, PULI2);
-  const telefonos = t > 2.62 && t < 7.2, viszi = (t > 1.9 && t <= 2.62) || (t >= 7.2 && t < 7.95), zsebnel = (t > 1.2 && t < 2.35) || (t > 7.5 && t < 8.35), kesz = t > 4, lajk = t > 4.95 && t < 6.68;
+  const zsebben = (t > 1.12 && t < 2.42) || (t > 7.43 && t < 8.48);              /* amit a zseb szája alatt van, azt a zseb takarja */
+  const telefonos = t >= 2.42 && t <= 7.43, viszi = (t > 1.7 && t < 2.42) || (t > 7.43 && t < 8.05), kesz = t > 4, lajk = t > 4.95 && t < 6.68;
+  const dol = t < 5 ? Math.max(0, 1 - (t - 2.42) / .5) : Math.max(0, 1 - (7.43 - t) / .5);
   const nyom = Math.max(0, 1 - Math.abs(t - 3.95) / .28), mos = t > 4.15 && t < 7.2, pis = [.5, 3.4, 6, 8.5].some(x => Math.abs(t - x) < .07);
-  const zs = Math.max(0, Math.min(1, t < 5 ? (t - 1.1) / .4 - Math.max(0, (t - 2.35) / .25) : (t - 7.2) / .25 - Math.max(0, (t - 8.1) / .5))), ki = (A.ir - 90) * (1 - zs) - 4 * zs;
-  const k1 = telefonos ? kezTel(W1[0], W1[1], -4 + nyom * 2, nyom, kesz) : kezLe(W1[0], W1[1], ki, viszi), k2 = lajk ? kezLajk(W2[0], W2[1], 6) : kezLe(W2[0], W2[1], B.ir - 90);
+  const k1 = telefonos ? kezTel(W1[0], W1[1], -4 + 46 * dol, nyom, kesz) : zsebben ? `<g clip-path="url(#zsebszaj)">${kezLe(W1[0], W1[1], -5, viszi)}</g>` : kezLe(W1[0], W1[1], A.ir - 90), k2 = lajk ? kezLajk(W2[0], W2[1], 6) : kezLe(W2[0], W2[1], B.ir - 90);
   const zseb = forma('M322 402L372 408L368 452Q344 462 320 448Z', FARM) + vonal('M327 412L366 417', 2.6);
-  let s = `<g transform="translate(0 ${leg * .4})">${k2}${B.svg}</g>`;
+  let s = '<defs><clipPath id="zsebszaj"><path d="M0-50H600V412L372 409L322 403L0 400Z"/></clipPath></defs>' + `<g transform="translate(0 ${leg * .4})">${k2}${B.svg}</g>`;
   s += forma('M226 372C214 430 212 500 218 570L222 690L300 690L312 480L320 380Z', FARM2);
   s += forma('M240 366C234 430 240 500 248 570L254 690L346 690C346 610 356 540 370 478C380 436 374 402 356 372Z', FARM);
   s += vonal('M262 392C256 450 260 520 268 600', 2.6);
-  if (viszi && zsebnel) s += k1;
-  if (!(zsebnel && !viszi)) s += zseb;
+  s += zseb;
   s += `<g transform="translate(0 ${leg})">` + forma('M262 176C238 188 222 222 220 262C218 306 226 348 230 382C268 394 322 396 360 388C364 344 366 304 364 262C362 218 346 190 318 174Z', PULI) + vonal('M229 368C268 380 322 382 360 374', INK * .75) + '</g>';
   /* fej */
   s += `<g transform="translate(0 ${leg}) rotate(${fej} 292 172)">` + forma('M262 150L258 186C274 200 302 198 322 180L312 128Z', BOR) + forma('M252 62C242 76 239 88 239 99C239 105 232 114 226 122C223 127 227 131 236 131C236 134 234 137 235 140C236 142 236 144 236 146C235 158 242 168 254 169C272 170 288 160 296 146L318 118L306 58Z', BOR);
@@ -68,9 +73,9 @@ function kep(t) {
   s += `<circle cx="256" cy="107" r="14" fill="#fff" fill-opacity=".6" stroke="${T}" stroke-width="3.6"/>` + vonal('M270 105L302 110', 3.4) + vonal('M242 105L238 103', 3.4) + (pis ? vonal('M249 108L259 108', 3.4) : `<ellipse cx="${mos ? 252 : 251}" cy="${fej < -5 ? 111 : 107}" rx="3.4" ry="4.6" fill="${T}"/>`) + vonal(mos ? 'M246 84Q254 78 264 82' : 'M246 88Q254 83 264 87', 4.2);
   s += mos ? `<path d="M238 143Q250 160 268 144Q252 147 238 143Z" fill="${T}" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>` : vonal('M239 146Q247 149 256 145', 3.6);
   s += '</g>' + `<path d="${el('M256 182C274 200 306 200 326 178L330 190C308 214 270 214 252 196Z')}" transform="translate(0 ${leg})" fill="${PULI}" stroke="${T}" stroke-width="${INK}" stroke-linejoin="round"/>`;
-  if (!(viszi && zsebnel)) s += k1;
-  if (zsebnel && !viszi) s += zseb;
+  if (!telefonos) s += k1;
   s += A.svg + vonal(`M${A.kon[0] - 6} ${A.kon[1] - 9}Q${A.kon[0] + 3} ${A.kon[1]} ${A.kon[0] + 1} ${A.kon[1] + 10}`, 2.6);
+  if (telefonos) s += k1 + A.man;          /* a telefont tartó kéz a kar elé kerül, a mandzsetta marad legfelül */
   /* FOGLALVA: betűnként ugrik ki a telefonból */
   if (t > 4.05 && t < 7.1) {
     const B = BETU.map((b, i) => { const u = Math.max(0, Math.min(1, (t - 4.05 - i * .07) / .42)), v = Math.max(0, Math.min(1, (t - 6.5 - i * .04) / .25)); if (!u || v === 1) return ''; const e = 1 + 2.1 * (u - 1) ** 3 + 1.1 * (u - 1) ** 2, x = 150 + (HELY[i] - 150) * e, y = 250 - 118 * e - Math.sin(u * Math.PI) * 34; return `<text x="${x.toFixed(1)}" y="${(y + zaj(i, kocka) * .8 - v * 12).toFixed(1)}" text-anchor="middle" font-size="${(41 * Math.min(1, .3 + e * .7)).toFixed(1)}" opacity="${1 - v}">${b}</text>`; }).join('');
