@@ -93,8 +93,12 @@ address{display:grid;margin:26px 0 30px;font-style:normal;font-size:20px}
 address>*{padding:9px 0;border-bottom:2px solid #b9d8e0;text-decoration:none}
 address a{font-size:clamp(21px,2.15vw,26px);font-weight:750;color:var(--kek)}address a:hover{border-color:var(--nad)}
 .cimzes .gombok{margin:auto 0 0}.cimzes .gomb{flex:1 1 auto;padding-inline:18px}.cimzes .apro{margin-top:14px}
-.lab{background:var(--melykek);color:#fff;padding:26px 0;font-size:15px}
-.lab .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
+.lab{padding:52px 0 30px;background:#fff}
+.lab .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 48px}
+.llogo img{display:block;width:230px;height:auto;margin-left:-8px}
+.lszo{font-size:19px;color:var(--kek)}
+.jogi{flex:1 0 100%;margin-top:10px;font-size:14px;line-height:1.7;color:#4a6675}.jogi b{font-weight:600}.jogi span{display:inline-block;margin-left:16px}
+@media(max-width:560px){.lab .w{gap:16px}.jogi span{display:block;margin:0}}
 
 /* demo */
 dialog[open]{display:flex;flex-direction:column}#dweb{flex:1 0 auto}#dbelso{flex:1;min-height:0}#dbelso iframe{display:block;width:100%;height:100%;border:0}[hidden]{display:none!important}
